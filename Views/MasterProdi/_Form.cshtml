@@ -1,0 +1,28 @@
+@model MasterProdi
+
+<div class="mb-3">
+    <label asp-for="Kode" class="form-label"></label>
+    <input asp-for="Kode" class="form-control" />
+    <span asp-validation-for="Kode" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Nama" class="form-label"></label>
+    <input asp-for="Nama" class="form-control" />
+    <span asp-validation-for="Nama" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Jenjang" class="form-label"></label>
+    <select asp-for="Jenjang" class="form-select">
+        <option>D3</option>
+        <option>S1</option>
+        <option>S2</option>
+    </select>
+    <span asp-validation-for="Jenjang" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FakultasId" class="form-label"></label>
+    <select asp-for="FakultasId" asp-items="(SelectList)ViewBag.FakultasList" class="form-select">
+        <option value="">-- Pilih Fakultas --</option>
+    </select>
+    <span asp-validation-for="FakultasId" class="text-danger"></span>
+</div>

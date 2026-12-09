@@ -1,0 +1,92 @@
+@{
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Aktif(string c) => ctrl == c ? "active" : "";
+    var masuk = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Admin");
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    var masterAktif = ctrl != null && ctrl.StartsWith("Master") ? "active" : "";
+    var dataAktif = ctrl is "Fakultas" or "Prodi" or "Dosen" or "Ruang" ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistem Akademik</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-mortarboard-fill me-1"></i> Sistem Akademik
+            </a>
+            @if (masuk)
+            {
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link @Aktif("Home")" asp-controller="Home" asp-action="Index">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link @Aktif("Jadwal")" asp-controller="Jadwal" asp-action="Index">Jadwal</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle @dataAktif" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Data</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Fakultas" asp-action="Index">Fakultas</a></li>
+                            <li><a class="dropdown-item" asp-controller="Prodi" asp-action="Index">Prodi</a></li>
+                            <li><a class="dropdown-item" asp-controller="Dosen" asp-action="Index">Dosen</a></li>
+                            <li><a class="dropdown-item" asp-controller="Ruang" asp-action="Index">Ruang</a></li>
+                        </ul>
+                    </li>
+                    @if (isAdmin)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle @masterAktif" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Master</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="MasterFakultas" asp-action="Index">Master Fakultas</a></li>
+                                <li><a class="dropdown-item" asp-controller="MasterProdi" asp-action="Index">Master Prodi</a></li>
+                                <li><a class="dropdown-item" asp-controller="MasterDosen" asp-action="Index">Master Dosen</a></li>
+                                <li><a class="dropdown-item" asp-controller="MasterRuang" asp-action="Index">Master Ruang</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-controller="MasterMataKuliah" asp-action="Index">Master Mata Kuliah</a></li>
+                                <li><a class="dropdown-item" asp-controller="MasterMahasiswa" asp-action="Index">Master Mahasiswa</a></li>
+                            </ul>
+                        </li>
+                    }
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text me-3">
+                        @User.Identity?.Name <span class="badge bg-secondary">@role</span>
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="mb-0">
+                        <button type="submit" class="btn btn-sm btn-outline-light">Keluar</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </nav>
+
+    <main class="container flex-grow-1">
+        @if (TempData["Success"] is string pesan)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @pesan
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        }
+        @if (TempData["Error"] is string galat)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @galat
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="text-center text-muted small py-3 mt-4">
+        &copy; @DateTime.Now.Year Sistem Akademik
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

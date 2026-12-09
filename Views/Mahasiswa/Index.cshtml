@@ -1,0 +1,59 @@
+@model IEnumerable<Mahasiswa>
+@{
+    ViewData["Title"] = "Data Mahasiswa";
+    var q = ViewData["Q"] as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Data Mahasiswa</h2>
+    <a asp-action="Create" class="btn btn-primary">+ Tambah Mahasiswa</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input type="text" name="q" value="@q" class="form-control" placeholder="Cari Mahasiswa..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Cari</button>
+        @if (!string.IsNullOrEmpty(q))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">@(string.IsNullOrEmpty(q) ? "Belum ada data." : "Tidak ada data yang cocok dengan pencarian.")</div>
+}
+else
+{
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>NPM</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>Email</th>
+                <th style="width:160px">Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Id</td>
+                <td>@d.Npm</td>
+                <td>@d.Nama</td>
+                <td>@d.Jurusan</td>
+                <td>@d.Email</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@d.Id" class="btn btn-sm btn-danger">Hapus</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

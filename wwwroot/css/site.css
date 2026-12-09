@@ -1,0 +1,29 @@
+body {
+    background-color: #f5f7fb;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1f3c88, #3a6ea5);
+    color: #fff;
+    border-radius: .75rem;
+    padding: 2rem 1.75rem;
+}
+
+.stat-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+a .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .12) !important;
+}
+
+.navbar .nav-link.active {
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 2px solid #3a6ea5;
+}
+
+.table {
+    background-color: #fff;
+}

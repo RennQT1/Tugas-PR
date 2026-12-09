@@ -1,0 +1,12 @@
+@model MasterRuang
+@{
+    ViewData["Title"] = "Tambah Master Ruang";
+}
+
+<h2>Tambah Master Ruang</h2>
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

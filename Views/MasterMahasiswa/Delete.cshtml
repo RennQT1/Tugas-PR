@@ -1,0 +1,21 @@
+@model MasterMahasiswa
+@{
+    ViewData["Title"] = "Hapus Master Mahasiswa";
+}
+
+<h2>Hapus Master Mahasiswa</h2>
+<div class="alert alert-warning">Yakin ingin menghapus data berikut?</div>
+
+<dl class="row col-md-8">
+    <dt class="col-sm-3">NPM</dt><dd class="col-sm-9">@Model.Npm</dd>
+    <dt class="col-sm-3">Nama</dt><dd class="col-sm-9">@Model.Nama</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Prodi</dt><dd class="col-sm-9">@Model.ProdiNama</dd>
+    <dt class="col-sm-3">Fakultas</dt><dd class="col-sm-9">@Model.FakultasNama</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

@@ -1,0 +1,24 @@
+@model MasterMataKuliah
+
+<div class="mb-3">
+    <label asp-for="Kode" class="form-label"></label>
+    <input asp-for="Kode" class="form-control" />
+    <span asp-validation-for="Kode" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Nama" class="form-label"></label>
+    <input asp-for="Nama" class="form-control" />
+    <span asp-validation-for="Nama" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Sks" class="form-label"></label>
+    <input asp-for="Sks" class="form-control" />
+    <span asp-validation-for="Sks" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ProdiId" class="form-label"></label>
+    <select asp-for="ProdiId" asp-items="(SelectList)ViewBag.ProdiList" class="form-select">
+        <option value="">-- Pilih Prodi --</option>
+    </select>
+    <span asp-validation-for="ProdiId" class="text-danger"></span>
+</div>

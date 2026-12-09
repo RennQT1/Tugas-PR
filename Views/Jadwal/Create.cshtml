@@ -1,0 +1,12 @@
+@model Jadwal
+@{
+    ViewData["Title"] = "Tambah Jadwal";
+}
+
+<h2>Tambah Jadwal</h2>
+
+<form asp-action="Create" method="post" class="col-md-7">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

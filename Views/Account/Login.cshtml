@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Masuk";
+    var errRole = ViewData["ErrorRole"] as string;
+    var err = ViewData["Error"] as string;
+}
+
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Sistem Informasi Akademik</h2>
+    <p class="text-muted">Pilih peran untuk masuk</p>
+</div>
+
+<div class="row g-3 justify-content-center">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-shield-lock fs-1 text-danger"></i>
+                <h5 class="mt-2">Admin</h5>
+                <p class="text-muted small">Kelola data master.</p>
+                @if (errRole == "Admin")
+                {
+                    <div class="alert alert-danger py-2 small">@err</div>
+                }
+                <form asp-action="LoginAdmin" method="post">
+                    <input type="password" name="password" class="form-control mb-2"
+                           placeholder="Password admin" autocomplete="current-password" required />
+                    <button type="submit" class="btn btn-danger w-100">Masuk sebagai Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge fs-1 text-primary"></i>
+                <h5 class="mt-2">Dosen</h5>
+                <p class="text-muted small">Masuk dengan NIDN terdaftar.</p>
+                @if (errRole == "Dosen")
+                {
+                    <div class="alert alert-danger py-2 small">@err</div>
+                }
+                <form asp-action="LoginDosen" method="post">
+                    <input type="text" name="nidn" class="form-control mb-2"
+                           placeholder="NIDN" autocomplete="off" required />
+                    <button type="submit" class="btn btn-primary w-100">Masuk sebagai Dosen</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-mortarboard fs-1 text-warning"></i>
+                <h5 class="mt-2">Mahasiswa</h5>
+                <p class="text-muted small">Lihat data master.</p>
+                <form asp-action="LoginMahasiswa" method="post">
+                    <button type="submit" class="btn btn-warning w-100">Masuk sebagai Mahasiswa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+@model MasterDosen
+
+<div class="mb-3">
+    <label asp-for="Nidn" class="form-label"></label>
+    <input asp-for="Nidn" class="form-control" />
+    <span asp-validation-for="Nidn" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Nama" class="form-label"></label>
+    <input asp-for="Nama" class="form-control" />
+    <span asp-validation-for="Nama" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ProdiId" class="form-label"></label>
+    <select asp-for="ProdiId" asp-items="(SelectList)ViewBag.ProdiList" class="form-select">
+        <option value="">-- Pilih Prodi --</option>
+    </select>
+    <span asp-validation-for="ProdiId" class="text-danger"></span>
+</div>

@@ -1,0 +1,22 @@
+@model Jadwal
+@{
+    ViewData["Title"] = "Hapus Jadwal";
+}
+
+<h2>Hapus Jadwal</h2>
+<div class="alert alert-warning">Yakin ingin menghapus jadwal berikut?</div>
+
+<dl class="row col-md-8">
+    <dt class="col-sm-3">Hari</dt><dd class="col-sm-9">@Model.Hari</dd>
+    <dt class="col-sm-3">Mulai</dt><dd class="col-sm-9">@(Model.WaktuMulai?.ToString("dd/MM/yyyy HH:mm"))</dd>
+    <dt class="col-sm-3">Selesai</dt><dd class="col-sm-9">@(Model.WaktuSelesai?.ToString("dd/MM/yyyy HH:mm"))</dd>
+    <dt class="col-sm-3">Mata Kuliah</dt><dd class="col-sm-9">@Model.MataKuliahNama</dd>
+    <dt class="col-sm-3">Dosen</dt><dd class="col-sm-9">@Model.DosenNama</dd>
+    <dt class="col-sm-3">Ruang</dt><dd class="col-sm-9">@Model.RuangNama</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Ya, Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

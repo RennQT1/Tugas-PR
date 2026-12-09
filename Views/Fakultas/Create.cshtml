@@ -1,0 +1,28 @@
+@model Fakultas
+@{
+    ViewData["Title"] = "Daftarkan Fakultas";
+    var daftar = (SelectList)ViewBag.MasterList;
+}
+
+<h2>Daftarkan Fakultas</h2>
+<p class="text-muted">Pilih data dari master. Data di tabel ini akan selalu mengikuti perubahan di master.</p>
+
+@if (!daftar.Any())
+{
+    <div class="alert alert-info">Tidak ada data master yang bisa didaftarkan (semua sudah terdaftar, atau data induknya belum terdaftar).</div>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+}
+else
+{
+    <form asp-action="Create" method="post" class="col-md-6">
+        <div class="mb-3">
+            <label asp-for="MasterFakultasId" class="form-label"></label>
+            <select asp-for="MasterFakultasId" asp-items="daftar" class="form-select">
+                <option value="">-- Pilih dari master --</option>
+            </select>
+            <span asp-validation-for="MasterFakultasId" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Daftarkan</button>
+        <a asp-action="Index" class="btn btn-secondary">Batal</a>
+    </form>
+}

@@ -1,0 +1,36 @@
+@model Jadwal
+
+<div class="mb-3">
+    <label asp-for="DosenId" class="form-label"></label>
+    <select asp-for="DosenId" asp-items="(SelectList)ViewBag.DosenList" class="form-select">
+        <option value="">-- Pilih Dosen --</option>
+    </select>
+    <span asp-validation-for="DosenId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MataKuliahId" class="form-label"></label>
+    <select asp-for="MataKuliahId" asp-items="(SelectList)ViewBag.MatkulList" class="form-select">
+        <option value="">-- Pilih Mata Kuliah --</option>
+    </select>
+    <span asp-validation-for="MataKuliahId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="RuangId" class="form-label"></label>
+    <select asp-for="RuangId" asp-items="(SelectList)ViewBag.RuangList" class="form-select">
+        <option value="">-- Pilih Ruang --</option>
+    </select>
+    <span asp-validation-for="RuangId" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="WaktuMulai" class="form-label"></label>
+        <input asp-for="WaktuMulai" class="form-control" />
+        <span asp-validation-for="WaktuMulai" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="WaktuSelesai" class="form-label"></label>
+        <input asp-for="WaktuSelesai" class="form-control" />
+        <span asp-validation-for="WaktuSelesai" class="text-danger"></span>
+    </div>
+</div>
+<p class="text-muted small">Hari dihitung otomatis dari tanggal waktu mulai.</p>
